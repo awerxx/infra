@@ -40,7 +40,6 @@ resource "kubernetes_deployment_v1" "rabbitmq" {
           name  = "rabbitmq"
           image = "rabbitmq:4.4-management"
 
-
           port {
             name           = "amqp"
             container_port = 5672
