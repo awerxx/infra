@@ -48,16 +48,18 @@ kubectl get pods -n messaging
 
 ## Service addresses
 
-The services are not exposed outside the cluster. Forward the ports to your machine and keep the command running while you use them:
+RabbitMQ is exposed by a `LoadBalancer` service. Colima forwards its ports to your machine, so no `kubectl port-forward` is needed.
+
+| Service | From your machine | From inside the cluster | Credentials |
+|---|---|---|---|
+| RabbitMQ (AMQP) | `amqp://localhost:5672` | `rabbitmq.messaging.svc.cluster.local:5672` | user `admin`, password set above |
+| RabbitMQ management UI | http://localhost:15672 | `http://rabbitmq.messaging.svc.cluster.local:15672` | user `admin`, password set above |
+
+To print the Terraform outputs:
 
 ```sh
-kubectl port-forward -n messaging deployment/rabbitmq 5672:5672 15672:15672
+terraform output
 ```
-
-| Service | Address | Credentials |
-|---|---|---|
-| RabbitMQ (AMQP) | `amqp://localhost:5672` | user `admin`, password set above |
-| RabbitMQ management UI | http://localhost:15672 | user `admin`, password set above |
 
 ## Stop, restart, delete
 
